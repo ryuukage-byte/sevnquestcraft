@@ -22,3 +22,6 @@ Thumbs.db
 
 # Claude local settings
 .claude/settings.local.json
+
+# Light play/dev instance (built by scripts/instance.py)
+instance/

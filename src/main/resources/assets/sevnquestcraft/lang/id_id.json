@@ -32,5 +32,15 @@
   "tooltip.sevnquestcraft.ofuda.iyashi": "Darah penuh, kenyang, hapus efek buruk",
   "item.sevnquestcraft.ofuda_kaze": "Ofuda Angin 風札",
   "tooltip.sevnquestcraft.ofuda.kaze": "Speed II + Lompat Tinggi II + Jatuh Pelan · 3 menit",
-  "message.sevnquestcraft.ofuda.no_target": "Tidak ada monster di sekitar. Ofuda tidak terpakai."
+  "message.sevnquestcraft.ofuda.no_target": "Tidak ada sasaran untuk ofuda ini di sini. Ofuda tidak terpakai.",
+  "item.sevnquestcraft.ofuda_kikan": "Ofuda Pulang 帰還札",
+  "tooltip.sevnquestcraft.ofuda.kikan": "Teleport pulang: ke kasur, atau spawn dunia",
+  "item.sevnquestcraft.ofuda_umi": "Ofuda Laut 海札",
+  "tooltip.sevnquestcraft.ofuda.umi": "Napas di Air + Dolphin's Grace + Night Vision · 5 menit",
+  "item.sevnquestcraft.ofuda_hosaku": "Ofuda Panen 豊作札",
+  "tooltip.sevnquestcraft.ofuda.hosaku": "Semua tanaman dalam 6 blok langsung siap panen",
+  "item.sevnquestcraft.ofuda_kekkai": "Ofuda Penghalang 結界札",
+  "tooltip.sevnquestcraft.ofuda.kekkai": "Lempar mundur monster dalam 8 blok, lambat & lemah 10 detik",
+  "item.sevnquestcraft.fukubukuro": "Fukubukuro 福袋 (Kantong Hoki)",
+  "tooltip.sevnquestcraft.fukubukuro": "Klik kanan untuk membuka: hadiah acak, kadang ofuda atau gulungan"
 }

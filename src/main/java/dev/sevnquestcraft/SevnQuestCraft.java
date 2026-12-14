@@ -70,6 +70,9 @@ public final class SevnQuestCraft {
         }
     }
 
+    public static final DeferredItem<FukubukuroItem> FUKUBUKURO =
+            ITEMS.registerItem("fukubukuro", FukubukuroItem::new, new Item.Properties());
+
     public static ScrollItem item(QuizKind kind, ScrollTier tier) {
         return QUIZ_ITEMS.get(kind).get(tier).get();
     }
@@ -81,6 +84,7 @@ public final class SevnQuestCraft {
                     .displayItems((params, out) -> {
                         QUIZ_ITEMS.values().forEach(m -> m.values().forEach(i -> out.accept(i.get())));
                         OFUDA.values().forEach(i -> out.accept(i.get()));
+                        out.accept(FUKUBUKURO.get());
                     })
                     .build());
 

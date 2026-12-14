@@ -37,16 +37,21 @@ public final class Rewards {
         // A wrong scroll answer pays nothing but the explanation shown in the review.
         List<ItemStack> loot = correct == 0 ? List.of()
                 : roll(player, kind.lootTable(tier), kind.luck(tier, correct, total));
-        for (ItemStack stack : loot) {
-            if (!player.getInventory().add(stack)) player.drop(stack, false);
-        }
+        give(player, loot);
 
         player.sendSystemMessage(Component.translatable("message.sevnquestcraft.result",
                 correct, total, exp, loot.size()).withStyle(tier.color));
         return new Payout(exp, loot.size());
     }
 
-    private static List<ItemStack> roll(ServerPlayer player, String tablePath, float luck) {
+    /** Into the inventory, or dropped at the player's feet when full. */
+    static void give(ServerPlayer player, List<ItemStack> stacks) {
+        for (ItemStack stack : stacks) {
+            if (!player.getInventory().add(stack)) player.drop(stack, false);
+        }
+    }
+
+    static List<ItemStack> roll(ServerPlayer player, String tablePath, float luck) {
         ServerLevel level = player.serverLevel();
         ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE,
                 ResourceLocation.fromNamespaceAndPath(SevnQuestCraft.MODID, tablePath));

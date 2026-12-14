@@ -2,6 +2,7 @@ package dev.sevnquestcraft;
 
 import java.util.Comparator;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +19,10 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.neoforged.neoforge.common.Tags;
 
 /**
@@ -111,8 +116,68 @@ public enum Ofuda {
             sound(player, level, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 1f);
             return true;
         }
+    },
+    /** 帰還 Kikan: straight home, to your bed (or anchor) or else the world spawn. */
+    KIKAN("kikan", Rarity.RARE) {
+        @Override
+        boolean use(ServerPlayer player, ServerLevel level) {
+            level.sendParticles(ParticleTypes.PORTAL, player.getX(), player.getY(1), player.getZ(), 40, 0.4, 0.8, 0.4, 0.2);
+            DimensionTransition home = player.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING);
+            player.changeDimension(home);
+            home.newLevel().playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
+            return true;
+        }
+    },
+    /** 海 Umi: breathe, swim fast and see under water. */
+    UMI("umi", Rarity.UNCOMMON) {
+        @Override
+        boolean use(ServerPlayer player, ServerLevel level) {
+            player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, MINUTES_5, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, MINUTES_5, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, MINUTES_5, 0));
+            level.sendParticles(ParticleTypes.BUBBLE_POP, player.getX(), player.getY(1), player.getZ(), 20, 0.4, 0.6, 0.4, 0.05);
+            sound(player, level, SoundEvents.CONDUIT_ACTIVATE, 1.2f);
+            return true;
+        }
+    },
+    /** 豊作 Hōsaku: every crop within 6 blocks ripens at once. */
+    HOSAKU("hosaku", Rarity.UNCOMMON) {
+        @Override
+        boolean use(ServerPlayer player, ServerLevel level) {
+            int grown = 0;
+            for (BlockPos pos : BlockPos.betweenClosed(player.blockPosition().offset(-6, -2, -6),
+                    player.blockPosition().offset(6, 2, 6))) {
+                BlockState state = level.getBlockState(pos);
+                if (state.getBlock() instanceof CropBlock crop && !crop.isMaxAge(state)) {
+                    level.setBlock(pos, crop.getStateForAge(crop.getMaxAge()), Block.UPDATE_CLIENTS);
+                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0);
+                    grown++;
+                }
+            }
+            if (grown == 0) return false;
+            sound(player, level, SoundEvents.BONE_MEAL_USE, 1f);
+            return true;
+        }
+    },
+    /** 結界 Kekkai: a barrier that throws monsters back and leaves them slow and weak. */
+    KEKKAI("kekkai", Rarity.RARE) {
+        @Override
+        boolean use(ServerPlayer player, ServerLevel level) {
+            List<LivingEntity> targets = monsters(player, level, 8);
+            if (targets.isEmpty()) return false;
+            for (LivingEntity mob : targets) {
+                mob.knockback(2.5, player.getX() - mob.getX(), player.getZ() - mob.getZ());
+                mob.hurtMarked = true;
+                mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 2));
+                mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 1));
+            }
+            level.sendParticles(ParticleTypes.ENCHANT, player.getX(), player.getY(0.5), player.getZ(), 80, 3, 0.5, 3, 0.5);
+            sound(player, level, SoundEvents.BEACON_ACTIVATE, 1.5f);
+            return true;
+        }
     };
 
+    private static final int MINUTES_5 = 20 * 60 * 5;
     private static final int MINUTES_3 = 20 * 60 * 3;
 
     public final String id;

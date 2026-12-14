@@ -32,5 +32,15 @@
   "tooltip.sevnquestcraft.ofuda.iyashi": "Full heal, food, clears bad effects",
   "item.sevnquestcraft.ofuda_kaze": "Kaze Ofuda 風札",
   "tooltip.sevnquestcraft.ofuda.kaze": "Speed II + Jump Boost II + Slow Falling · 3 min",
-  "message.sevnquestcraft.ofuda.no_target": "No monsters nearby. The ofuda is kept."
+  "message.sevnquestcraft.ofuda.no_target": "Nothing here for this ofuda to act on. It is kept.",
+  "item.sevnquestcraft.ofuda_kikan": "Kikan Ofuda 帰還札",
+  "tooltip.sevnquestcraft.ofuda.kikan": "Teleports you home: your bed, or the world spawn",
+  "item.sevnquestcraft.ofuda_umi": "Umi Ofuda 海札",
+  "tooltip.sevnquestcraft.ofuda.umi": "Water Breathing + Dolphin's Grace + Night Vision · 5 min",
+  "item.sevnquestcraft.ofuda_hosaku": "Hosaku Ofuda 豊作札",
+  "tooltip.sevnquestcraft.ofuda.hosaku": "Ripens every crop within 6 blocks",
+  "item.sevnquestcraft.ofuda_kekkai": "Kekkai Ofuda 結界札",
+  "tooltip.sevnquestcraft.ofuda.kekkai": "Throws back monsters within 8 blocks, slows and weakens them 10 s",
+  "item.sevnquestcraft.fukubukuro": "Fukubukuro 福袋 (Lucky Bag)",
+  "tooltip.sevnquestcraft.fukubukuro": "Right-click to open: random goodies, sometimes talismans or scrolls"
 }

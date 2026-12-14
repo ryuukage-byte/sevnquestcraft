@@ -136,7 +136,42 @@ OFUDA_TYPES = {
     "mamori": ((60, 110, 200, 255), (30, 60, 120, 255), [(7, 3), (8, 3), (6, 4), (9, 4), (7, 5), (8, 5), (7, 6), (8, 7), (7, 8), (8, 8)]),
     "iyashi": ((90, 190, 100, 255), (40, 110, 50, 255), [(7, 4), (8, 4), (6, 5), (9, 5), (7, 6), (8, 6), (7, 7), (8, 7), (7, 8)]),
     "kaze": ((150, 220, 230, 255), (70, 140, 160, 255), [(6, 4), (7, 4), (8, 5), (9, 5), (6, 6), (7, 6), (8, 7), (9, 7), (7, 8)]),
+    "kikan": ((150, 90, 200, 255), (80, 40, 120, 255), [(7, 3), (8, 4), (6, 5), (9, 5), (7, 6), (8, 6), (7, 7), (8, 8), (7, 9), (8, 9)]),
+    "umi": ((40, 90, 190, 255), (20, 50, 110, 255), [(6, 4), (8, 4), (7, 5), (9, 5), (6, 7), (8, 7), (7, 8), (9, 8)]),
+    "hosaku": ((230, 170, 40, 255), (140, 100, 20, 255), [(7, 3), (8, 3), (7, 4), (8, 4), (6, 5), (9, 5), (7, 6), (8, 6), (7, 7), (8, 8), (7, 9)]),
+    "kekkai": ((240, 240, 250, 255), (120, 120, 170, 255), [(6, 4), (7, 4), (8, 4), (9, 4), (6, 5), (9, 5), (6, 6), (9, 6), (6, 7), (7, 7), (8, 7), (9, 7)]),
 }
+
+# 福袋 Fukubukuro: a red cloth lucky bag tied with a gold cord. R red, D dark red, L light red,
+# g gold cord, w white 福 patch, i ink.
+BAG = [
+    "................",
+    "......g..g......",
+    ".....RgggR......",
+    "......ggg.......",
+    ".....DRRRL......",
+    "....DRRRRRL.....",
+    "...DRRRRRRRL....",
+    "..DRRwwwwRRRL...",
+    "..DRRwiiwRRRL...",
+    "..DRRwiiwRRRL...",
+    "..DRRwwwwRRRL...",
+    "..DRRRRRRRRRL...",
+    "..DDRRRRRRRRL...",
+    "...DDRRRRRLL....",
+    "....DDDDDDD.....",
+    "................",
+]
+
+
+def draw_bag() -> Image.Image:
+    colours = {".": T, "R": (200, 30, 40, 255), "D": (120, 15, 25, 255), "L": (235, 80, 80, 255),
+               "g": (240, 190, 50, 255), "w": PAPER_L, "i": INK}
+    img = Image.new("RGBA", (16, 16), T)
+    for y, row in enumerate(BAG):
+        for x, ch in enumerate(row):
+            img.putpixel((x, y), colours[ch])
+    return img
 
 
 def draw_ofuda(kind: str) -> Image.Image:
@@ -165,12 +200,15 @@ def main() -> None:
         img = draw_ofuda(kind)
         img.save(OUT / f"ofuda_{kind}.png")
         ofuda.append(img)
-    preview = Image.new("RGBA", (18 * 6, 18 * 3), (60, 60, 60, 255))
+    bag = draw_bag()
+    bag.save(OUT / "fukubukuro.png")
+    preview = Image.new("RGBA", (18 * 6, 18 * 5), (60, 60, 60, 255))
     for i, (img, book) in enumerate(images):
         preview.alpha_composite(img, (i * 18, 0))
         preview.alpha_composite(book, (i * 18, 18))
     for i, img in enumerate(ofuda):
-        preview.alpha_composite(img, (i * 18, 36))
+        preview.alpha_composite(img, ((i % 6) * 18, 36 + (i // 6) * 18))
+    preview.alpha_composite(bag, (5 * 18, 72))
     preview = preview.resize((preview.width * 12, preview.height * 12), Image.NEAREST)
     (ROOT / "build").mkdir(exist_ok=True)
     preview.save(ROOT / "build/scroll_preview.png")
