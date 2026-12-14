@@ -19,5 +19,18 @@
   "item.sevnquestcraft.hidensho_extreme": "Hidensho 秘伝書 (N2)",
   "screen.sevnquestcraft.quiz.scroll": "Gulungan Kuis · %s",
   "screen.sevnquestcraft.quiz.hidensho": "Hidensho · %s",
-  "screen.sevnquestcraft.type_hint": "Ketik romaji, mis. gakkou"
+  "screen.sevnquestcraft.type_hint": "Ketik romaji, mis. gakkou",
+  "item.sevnquestcraft.ofuda_hama": "Ofuda Penolak Iblis 破魔札",
+  "tooltip.sevnquestcraft.ofuda.hama": "Membunuh monster biasa dalam 10 blok · bos hanya terluka",
+  "item.sevnquestcraft.ofuda_kaminari": "Ofuda Petir 雷札",
+  "tooltip.sevnquestcraft.ofuda.kaminari": "Petir ke 6 monster terdekat (tanpa api)",
+  "item.sevnquestcraft.ofuda_chikara": "Ofuda Kekuatan 力札",
+  "tooltip.sevnquestcraft.ofuda.chikara": "Strength II + Haste II · 3 menit",
+  "item.sevnquestcraft.ofuda_mamori": "Ofuda Pelindung 守札",
+  "tooltip.sevnquestcraft.ofuda.mamori": "Resistance II + Tahan Api + Absorption · 3 menit",
+  "item.sevnquestcraft.ofuda_iyashi": "Ofuda Penyembuh 癒札",
+  "tooltip.sevnquestcraft.ofuda.iyashi": "Darah penuh, kenyang, hapus efek buruk",
+  "item.sevnquestcraft.ofuda_kaze": "Ofuda Angin 風札",
+  "tooltip.sevnquestcraft.ofuda.kaze": "Speed II + Lompat Tinggi II + Jatuh Pelan · 3 menit",
+  "message.sevnquestcraft.ofuda.no_target": "Tidak ada monster di sekitar. Ofuda tidak terpakai."
 }

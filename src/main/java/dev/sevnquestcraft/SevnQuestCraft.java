@@ -61,6 +61,15 @@ public final class SevnQuestCraft {
         }
     }
 
+    /** お札 talismans, paid out by the reward loot tables. */
+    private static final Map<Ofuda, DeferredItem<OfudaItem>> OFUDA = new EnumMap<>(Ofuda.class);
+
+    static {
+        for (Ofuda o : Ofuda.values()) {
+            OFUDA.put(o, ITEMS.registerItem("ofuda_" + o.id, props -> new OfudaItem(o, props), new Item.Properties()));
+        }
+    }
+
     public static ScrollItem item(QuizKind kind, ScrollTier tier) {
         return QUIZ_ITEMS.get(kind).get(tier).get();
     }
@@ -69,7 +78,10 @@ public final class SevnQuestCraft {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.sevnquestcraft"))
                     .icon(() -> item(QuizKind.SCROLL, ScrollTier.N5).getDefaultInstance())
-                    .displayItems((params, out) -> QUIZ_ITEMS.values().forEach(m -> m.values().forEach(i -> out.accept(i.get()))))
+                    .displayItems((params, out) -> {
+                        QUIZ_ITEMS.values().forEach(m -> m.values().forEach(i -> out.accept(i.get())));
+                        OFUDA.values().forEach(i -> out.accept(i.get()));
+                    })
                     .build());
 
     private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =

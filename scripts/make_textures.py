@@ -1,5 +1,5 @@
-"""Draws the 16x16 quiz item textures: the scroll (掛け軸 style: a hanging scroll with two wooden
-rollers) and the Hidensho (秘伝書: a stab-bound book).
+"""Draws the 16x16 item textures: the scroll (掛け軸 style: a hanging scroll with two wooden
+rollers), the Hidensho (秘伝書: a stab-bound book) and the お札 Ofuda talismans.
 
 Run from the project folder:  python scripts/make_textures.py
 Writes src/main/resources/assets/sevnquestcraft/textures/item/{scroll,hidensho}_<tier>.png
@@ -108,6 +108,49 @@ def draw_book(tier: str) -> Image.Image:
     return img
 
 
+# Ofuda (お札): a vertical paper talisman. a band (type colour), A band shade, p paper,
+# s paper shade, i ink mark (type glyph), r red seal.
+OFUDA = [
+    "................",
+    "......aaaa......",
+    ".....aAAAAa.....",
+    ".....pPPPPs.....",
+    ".....pPPPPs.....",
+    ".....pPPPPs.....",
+    ".....pPPPPs.....",
+    ".....pPPPPs.....",
+    ".....pPPPPs.....",
+    ".....pPPPPs.....",
+    ".....pPPPPs.....",
+    ".....pPPrrs.....",
+    ".....pPPrrs.....",
+    ".....pPPPPs.....",
+    ".....aAAAAa.....",
+    "................",
+]
+# Per type: band colour, shade, and a small ink glyph drawn in the paper (x, y) cells.
+OFUDA_TYPES = {
+    "hama": ((236, 236, 236, 255), (180, 40, 40, 255), [(7, 4), (8, 4), (7, 5), (8, 5), (7, 6), (8, 7), (7, 8), (8, 8), (7, 9)]),
+    "kaminari": ((250, 210, 40, 255), (150, 110, 10, 255), [(8, 3), (7, 4), (7, 5), (8, 5), (8, 6), (7, 7), (7, 8), (8, 8), (8, 9)]),
+    "chikara": ((200, 60, 40, 255), (120, 30, 20, 255), [(7, 3), (8, 3), (8, 4), (7, 5), (8, 5), (7, 6), (8, 7), (7, 8), (7, 9)]),
+    "mamori": ((60, 110, 200, 255), (30, 60, 120, 255), [(7, 3), (8, 3), (6, 4), (9, 4), (7, 5), (8, 5), (7, 6), (8, 7), (7, 8), (8, 8)]),
+    "iyashi": ((90, 190, 100, 255), (40, 110, 50, 255), [(7, 4), (8, 4), (6, 5), (9, 5), (7, 6), (8, 6), (7, 7), (8, 7), (7, 8)]),
+    "kaze": ((150, 220, 230, 255), (70, 140, 160, 255), [(6, 4), (7, 4), (8, 5), (9, 5), (6, 6), (7, 6), (8, 7), (9, 7), (7, 8)]),
+}
+
+
+def draw_ofuda(kind: str) -> Image.Image:
+    band, shade, glyph = OFUDA_TYPES[kind]
+    colours = {".": T, "a": shade, "A": band, "p": PAPER, "P": PAPER_L, "s": PAPER_D, "r": SEAL}
+    img = Image.new("RGBA", (16, 16), T)
+    for y, row in enumerate(OFUDA):
+        for x, ch in enumerate(row):
+            img.putpixel((x, y), colours[ch])
+    for x, y in glyph:
+        img.putpixel((x, y), INK)
+    return img
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     images = []
@@ -117,10 +160,17 @@ def main() -> None:
         book = draw_book(tier)
         book.save(OUT / f"hidensho_{tier}.png")
         images.append((img, book))
-    preview = Image.new("RGBA", (16 * 4 + 3 * 2, 16 * 2 + 2), (60, 60, 60, 255))
+    ofuda = []
+    for kind in OFUDA_TYPES:
+        img = draw_ofuda(kind)
+        img.save(OUT / f"ofuda_{kind}.png")
+        ofuda.append(img)
+    preview = Image.new("RGBA", (18 * 6, 18 * 3), (60, 60, 60, 255))
     for i, (img, book) in enumerate(images):
         preview.alpha_composite(img, (i * 18, 0))
         preview.alpha_composite(book, (i * 18, 18))
+    for i, img in enumerate(ofuda):
+        preview.alpha_composite(img, (i * 18, 36))
     preview = preview.resize((preview.width * 12, preview.height * 12), Image.NEAREST)
     (ROOT / "build").mkdir(exist_ok=True)
     preview.save(ROOT / "build/scroll_preview.png")

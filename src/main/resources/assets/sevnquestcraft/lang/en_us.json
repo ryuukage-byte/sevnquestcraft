@@ -19,5 +19,18 @@
   "item.sevnquestcraft.hidensho_extreme": "Hidensho 秘伝書 (N2)",
   "screen.sevnquestcraft.quiz.scroll": "Quiz Scroll · %s",
   "screen.sevnquestcraft.quiz.hidensho": "Hidensho · %s",
-  "screen.sevnquestcraft.type_hint": "Type romaji, e.g. gakkou"
+  "screen.sevnquestcraft.type_hint": "Type romaji, e.g. gakkou",
+  "item.sevnquestcraft.ofuda_hama": "Hama Ofuda 破魔札",
+  "tooltip.sevnquestcraft.ofuda.hama": "Kills ordinary monsters within 10 blocks · bosses only take damage",
+  "item.sevnquestcraft.ofuda_kaminari": "Kaminari Ofuda 雷札",
+  "tooltip.sevnquestcraft.ofuda.kaminari": "Lightning on the 6 nearest monsters (no fire)",
+  "item.sevnquestcraft.ofuda_chikara": "Chikara Ofuda 力札",
+  "tooltip.sevnquestcraft.ofuda.chikara": "Strength II + Haste II · 3 min",
+  "item.sevnquestcraft.ofuda_mamori": "Mamori Ofuda 守札",
+  "tooltip.sevnquestcraft.ofuda.mamori": "Resistance II + Fire Resistance + Absorption · 3 min",
+  "item.sevnquestcraft.ofuda_iyashi": "Iyashi Ofuda 癒札",
+  "tooltip.sevnquestcraft.ofuda.iyashi": "Full heal, food, clears bad effects",
+  "item.sevnquestcraft.ofuda_kaze": "Kaze Ofuda 風札",
+  "tooltip.sevnquestcraft.ofuda.kaze": "Speed II + Jump Boost II + Slow Falling · 3 min",
+  "message.sevnquestcraft.ofuda.no_target": "No monsters nearby. The ofuda is kept."
 }
