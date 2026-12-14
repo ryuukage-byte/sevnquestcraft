@@ -41,6 +41,8 @@ MODS = [
     "jei-", "Jade-", "JadeAddons", "appleskin", "enchdesc", "xaerominimap", "xaeroworldmap",
     "InventoryProfilesNext", "MouseTweaks", "smoothswapping", "craftingtweaks", "BeezzCraft",
     "EasyAnvils", "netherportalfix", "gravestone", "LeavesBeGone", "doubledoors", "carryon", "veinminer",
+    # exploration and dragons
+    "DistantHorizons", "Explorify", "bookofdragons", "faunaengine", "geckolib", "cristellib",
     # libraries the above need
     "balm", "CreativeCore", "Iceberg", "Prism", "libIPN", "kotlinforforge", "KotlinLangForge", "puzzleslib", "bookshelf",
     "prickle", "collective", "midnightlib", "YungsApi", "pandalib", "cupboard", "cloth-config",
