@@ -1,0 +1,23 @@
+{
+  "itemGroup.sevnquestcraft": "SevnQuest Craft",
+  "item.sevnquestcraft.scroll_n5": "Gulungan Kuis (N5)",
+  "item.sevnquestcraft.scroll_n4": "Gulungan Kuis (N4)",
+  "item.sevnquestcraft.scroll_n3": "Gulungan Kuis (N3)",
+  "item.sevnquestcraft.scroll_extreme": "Gulungan Terlarang (N2)",
+  "tooltip.sevnquestcraft.scroll.level": "Level %s",
+  "tooltip.sevnquestcraft.scroll.questions": "%s soal · klik kanan untuk membuka",
+  "message.sevnquestcraft.result": "Nilai %s/%s · +%s XP · %s item hadiah",
+  "screen.sevnquestcraft.progress": "Soal %s / %s",
+  "screen.sevnquestcraft.grading": "Menilai...",
+  "screen.sevnquestcraft.score": "Nilai %s/%s · +%s XP · %s item hadiah",
+  "screen.sevnquestcraft.done": "Selesai",
+  "message.sevnquestcraft.no_questions": "Tidak ada soal untuk gulungan ini.",
+  "message.sevnquestcraft.scroll_gone": "Gulungannya sudah tidak ada di inventory.",
+  "item.sevnquestcraft.hidensho_n5": "Hidensho 秘伝書 (N5)",
+  "item.sevnquestcraft.hidensho_n4": "Hidensho 秘伝書 (N4)",
+  "item.sevnquestcraft.hidensho_n3": "Hidensho 秘伝書 (N3)",
+  "item.sevnquestcraft.hidensho_extreme": "Hidensho 秘伝書 (N2)",
+  "screen.sevnquestcraft.quiz.scroll": "Gulungan Kuis · %s",
+  "screen.sevnquestcraft.quiz.hidensho": "Hidensho · %s",
+  "screen.sevnquestcraft.type_hint": "Ketik romaji, mis. gakkou"
+}

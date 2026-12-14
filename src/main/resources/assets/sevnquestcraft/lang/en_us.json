@@ -1,0 +1,23 @@
+{
+  "itemGroup.sevnquestcraft": "SevnQuest Craft",
+  "item.sevnquestcraft.scroll_n5": "Quiz Scroll (N5)",
+  "item.sevnquestcraft.scroll_n4": "Quiz Scroll (N4)",
+  "item.sevnquestcraft.scroll_n3": "Quiz Scroll (N3)",
+  "item.sevnquestcraft.scroll_extreme": "Forbidden Scroll (N2)",
+  "tooltip.sevnquestcraft.scroll.level": "Level %s",
+  "tooltip.sevnquestcraft.scroll.questions": "%s questions · right-click to open",
+  "message.sevnquestcraft.result": "Score %s/%s · +%s XP · %s reward item(s)",
+  "screen.sevnquestcraft.progress": "Question %s / %s",
+  "screen.sevnquestcraft.grading": "Grading...",
+  "screen.sevnquestcraft.score": "Score %s/%s · +%s XP · %s reward item(s)",
+  "screen.sevnquestcraft.done": "Done",
+  "message.sevnquestcraft.no_questions": "No questions found for this scroll.",
+  "message.sevnquestcraft.scroll_gone": "The scroll is no longer in your inventory.",
+  "item.sevnquestcraft.hidensho_n5": "Hidensho 秘伝書 (N5)",
+  "item.sevnquestcraft.hidensho_n4": "Hidensho 秘伝書 (N4)",
+  "item.sevnquestcraft.hidensho_n3": "Hidensho 秘伝書 (N3)",
+  "item.sevnquestcraft.hidensho_extreme": "Hidensho 秘伝書 (N2)",
+  "screen.sevnquestcraft.quiz.scroll": "Quiz Scroll · %s",
+  "screen.sevnquestcraft.quiz.hidensho": "Hidensho · %s",
+  "screen.sevnquestcraft.type_hint": "Type romaji, e.g. gakkou"
+}

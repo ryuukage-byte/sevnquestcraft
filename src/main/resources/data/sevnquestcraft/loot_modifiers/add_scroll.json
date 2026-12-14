@@ -1,0 +1,14 @@
+{
+  "type": "sevnquestcraft:add_scroll",
+  "conditions": [],
+  "mob_chance": 0.2,
+  "chest_chance": 0.6,
+  "pot_chance": 0.5,
+  "fishing_chance": 0.05,
+  "hidensho": {
+    "mob_chance": 0.01,
+    "strong_mob_chance": 0.25,
+    "chest_chance": 0.04,
+    "rich_chest_chance": 0.2
+  }
+}
